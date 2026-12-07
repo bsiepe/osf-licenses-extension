@@ -240,14 +240,14 @@ license types used (b). The SPDX identifiers are spelled out in @tbl-types.
 
 ```{r}
 #| label: fig-main
-#| fig-cap: "(a) Share of papers with OSF materials that include a license, per journal and for all journals together (dashed). (b) License types, each counted once per paper. Types used by fewer than five papers are pooled as Other. No license: papers without any license."
+#| fig-cap: "(a) Share of papers with OSF materials that include a license, per journal. (b) License types, each counted once per paper. Types used by fewer than five papers are pooled as Other. No license: papers without any license."
 #| fig-width: 8
 #| fig-height: 4.5
 fig
 ```
 
-@fig-facets shows the same shares as panel (a) of @fig-main, one journal per panel and with
-95% confidence intervals.
+@fig-facets shows the shares of panel (a) of @fig-main with exact 95% confidence intervals,
+one journal per panel and for all journals together.
 
 ```{r}
 #| label: fig-facets

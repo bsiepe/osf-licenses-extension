@@ -336,7 +336,7 @@ journal_cols <- c(Cognition = OKABE_ITO[["orange"]],
                   `All journals` = OKABE_ITO[["black"]])
 
 # panel a: share licensed before and after the Psych Sci requirement, per
-# journal and for all journals together (dashed)
+# journal. the supplement figures also show all journals together
 by_period_all <- by_period |>
   mutate(journal = unname(journal_abbr[journal])) |>
   bind_rows(mutate(share_licensed(papers, period), journal = "All journals")) |>
@@ -348,14 +348,16 @@ before_after <- by_period_all |>
   select(journal, overall, period, pct, n) |>
   tidyr::pivot_wider(names_from = period, values_from = c(pct, n))
 
-# version 1: slope chart, labelled only at the right end
+# version 1: slope chart, labelled only at the right end. journals only, the
+# overall share is in the supplement
 slope_labels <- by_period_all |>
-  filter(period == "2025") |>
+  filter(period == "2025", !overall) |>
   left_join(select(before_after, journal, pct_before), by = "journal") |>
   mutate(lab = sprintf("%s  %d%% → %d%%", journal, pct_before, pct))
 
-plot_trend <- ggplot(by_period_all, aes(period, pct / 100, colour = journal, group = journal)) +
-  geom_line(aes(linetype = overall), linewidth = 1) +
+plot_trend <- ggplot(filter(by_period_all, !overall),
+                     aes(period, pct / 100, colour = journal, group = journal)) +
+  geom_line(linewidth = 1) +
   geom_point(size = 2.5) +
   # grey lines from each label to its point, the colours alone are hard to
   # tell apart on white
@@ -367,7 +369,6 @@ plot_trend <- ggplot(by_period_all, aes(period, pct / 100, colour = journal, gro
                            xlim = c(2.25, NA),
                            size = 3.9, colour = "grey20", family = FONT) +
   scale_colour_manual(values = journal_cols, guide = "none") +
-  scale_linetype_manual(values = c("solid", "22"), guide = "none") +
   scale_y_continuous(limits = c(0, 1), labels = scales::percent) +
   # room on the right for the labels
   scale_x_discrete(expand = expansion(add = c(0.25, 1.5))) +
