@@ -1,0 +1,6 @@
+# store and check out text files with LF on every OS
+* text=auto eol=lf
+
+*.pdf binary
+*.rds binary
+*.png binary
