@@ -122,3 +122,14 @@ Code is licensed under MIT ([LICENSE](LICENSE)). Data, figures and the text of t
 supplement are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 Data taken from Quintana's deposit (DOIs, journals, OSF links) are licensed under CC BY 4.0
 by Daniel S. Quintana.
+
+# Acknowledgments
+B.S.S. was supported by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation) - Project Number 587513463. 
+D.W.H. was supported by a Momentum grant (0072523-00) from the Volkswagen Foundation.
+D.S.Q. was supported by the Research Council of Norway (324783), the South-Eastern Norway Regional Health Authority (2022059), and the Kavli Trust.
+
+# Contributions
+B.S.S.: Conceptualization, Data curation, Formal analysis, Software, Visualization, Writing – original draft, Writing – review & editing. D.W.H.: Conceptualization, Writing – review & editing. D.S.Q.: Conceptualization, Data curation, Software, Writing – review & editing.
+
+# AI Use
+Claude Opus 5.5 was used to write and review parts of the code in the online supplement and to provide language feedback on drafts of this article. The authors checked all code and verified the extracted license information against a hand-coded sample of OSF projects, and take full responsibility for the content. 
